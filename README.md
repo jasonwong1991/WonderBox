@@ -33,8 +33,8 @@ Screenshots show the current source build on one Mac, with chosen settings—not
 | System/CPU/GPU power history | App uninstall and related-file review | Opt-in uninstall watcher and automatic cleanup |
 | Temperatures and fan RPM | Folder-by-folder disk analysis | English/简体中文, light/dark themes, four accents |
 
-**Release:** [1.2.5 · build 125](https://github.com/jasonwong1991/WonderBox/releases/tag/v1.2.5) · [release notes](docs/releases/v1.2.5.md).
-**New in 1.2.5:** uninstall discovery now includes Navicat Premium and versioned DataGrip Application Support, cache, and log folders.
+**Release:** [1.2.6 · build 126](https://github.com/jasonwong1991/WonderBox/releases/tag/v1.2.6) · [release notes](docs/releases/v1.2.6.md).
+**New in 1.2.6:** adjust the native macOS battery charge limit directly from the Power page on supported Apple Silicon MacBooks.
 
 Scans and diagnostics stay on this Mac. Update checks contact GitHub; exported logs are shared only when you send them. No account, telemetry or automatic log upload.
 
@@ -79,6 +79,7 @@ The panel includes CPU/memory/disk usage, available CPU/GPU temperatures, fan RP
 ![System, CPU and GPU watts with power history](docs/screenshots/power.png)
 
 - **Power:** current system, CPU and GPU watts, plus **1-minute / 15-minute / 1-hour** history, observed-interval averages and peaks. History is held in memory while live monitoring runs; pauses/sleep leave gaps and quitting clears it. The menu-bar system reading has its own lightweight lifecycle and does not keep this history running.
+- **Battery Management:** on supported Apple Silicon MacBooks with macOS 26.4 or later, adjust macOS’s own charge limit directly from the Power page. Choose 100% to remove the fixed limit. No administrator access is needed.
 - **Sources:** optional IOReport energy counters divided by the actual interval, plus supported SMC readings. System power comes from PSTR, not CPU + GPU, battery charging rate or adapter input. Readings are hardware/model estimates, **not wall-outlet measurements**; component scopes may overlap. CPU-package fallbacks are labeled.
 - **Compatibility:** available counters vary by Mac and macOS. Missing, invalid or stale values show `—`; a measured zero remains zero. Sandboxed builds leave private-API power readings unavailable. The 1.2.3 M6/macOS 27.2 path is exact-build gated; runtime measurement on the reporting M6 remains unverified. See [compatibility notes](docs/DISTRIBUTION.md#m6--macos-272-cpu-energy-123).
 - **Fan page:** CPU/GPU temperature summaries, individually available sensors and live RPM. Recognized Intel sensors receive core numbers; other sensors retain their keys. No missing cores or fan watts are invented from estimates.

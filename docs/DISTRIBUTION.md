@@ -95,6 +95,12 @@ History is an in-memory, bounded one-hour window, sampled only during the existi
 
 Before release, compare system/CPU/GPU readings on Intel and Apple Silicon across macOS 14 and current macOS, test sleep/wake and repeated manual refreshes, and inspect English/Chinese layouts in light/dark mode. Check an unsupported/sandboxed host: missing watts must stay unavailable, not zero. Unit fixtures cover units, fixed-point formats, aliases/overlap, invalid readings, missing data, bounded history, source changes, coalescing/cancellation and chart layout; the read-only host smoke test does not prove cross-hardware coverage.
 
+## Native battery charge limit
+
+On supported Apple Silicon notebooks with macOS 26.4 or later, the Power page can read and adjust the system's charge limit. The Direct build loads PowerUI dynamically, checks capability and method signatures, uses only the limits offered by macOS, and reads back the new setting. Selecting 100% disables the fixed limit. There is no helper, private entitlement, SMC charging write, or periodic reapplication. The app skips this private interface at runtime in sandboxed builds; exclude the bridge from any Store distribution.
+
+Before expanding release coverage, compare the app and System Settings values after setting and removing a limit from either interface, including after wake and app relaunch. An accepted setting is not a measurement of charging current: macOS decides when to apply the limit and can still charge to 100% for calibration.
+
 ## Menu-bar metrics acceptance (1.2.0)
 
 The optional status-item sampler belongs to the App, not the main-window scene or popup. Both CPU and RAM displays default off and are independently persisted. Scene-level preference changes start/stop the sampler, including removal of the status item; hiding it preserves the saved choices. Sleep clears the current values, and wake establishes a fresh CPU baseline. This does not enable launch at login, install a helper or keep the existing disk/GPU/power/process monitors running in the background.

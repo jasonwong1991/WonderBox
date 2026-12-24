@@ -88,14 +88,14 @@ struct OverviewContent: View {
                         symbol: "arrow.up.arrow.down",
                         tint: Color(hex: 0x13A58D)
                     )
-                    if let battery = model.snapshot.batteryLevel {
+                    if let battery = model.snapshot.battery {
                         MetricCard(
                             title: String(localized: "Battery"),
-                            value: AppFormatters.percent(battery),
-                            detail: model.snapshot.isCharging ? String(localized: "Charging") : String(localized: "On battery"),
-                            symbol: model.snapshot.isCharging ? "battery.100percent.bolt" : "battery.75percent",
-                            tint: battery < 0.2 ? .critical : .healthy,
-                            progress: battery
+                            value: AppFormatters.percent(battery.level),
+                            detail: battery.state.title,
+                            symbol: battery.state == .charging ? "battery.100percent.bolt" : "battery.75percent",
+                            tint: battery.level < 0.2 ? .critical : .healthy,
+                            progress: battery.level
                         )
                     }
                     MetricCard(

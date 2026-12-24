@@ -1,3 +1,4 @@
+import AppKit
 import Charts
 import SwiftUI
 
@@ -15,11 +16,14 @@ struct PowerContent: View {
     let isMonitoring: Bool
     @State private var component: PowerComponent = .system
     @State private var range: PowerHistoryRange = .minute
+    @StateObject private var batteryManagement = BatteryManagementModel()
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 PageHeader(title: String(localized: "Power"), subtitle: String(localized: "Live power and recent history, in watts"))
+
+                BatteryManagementCard(model: batteryManagement)
 
                 TimelineView(.periodic(from: .now, by: 3)) { context in
                     // A newly published sample can be slightly newer than the current timeline tick.
@@ -55,7 +59,15 @@ struct PowerContent: View {
             .frame(maxWidth: 1_100, alignment: .leading)
         }
         .accessibilityIdentifier("power.page")
-        .sectionRefresh(.power, busy: monitor.isRefreshing) { await monitor.refresh() }
+        .task { await batteryManagement.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await batteryManagement.refresh() }
+        }
+        .sectionRefresh(.power, busy: monitor.isRefreshing) {
+            async let power: Void = monitor.refresh()
+            await batteryManagement.refresh()
+            await power
+        }
     }
 
     @ViewBuilder

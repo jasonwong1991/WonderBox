@@ -74,8 +74,7 @@ struct MetricSnapshot: Equatable, Sendable {
     var diskTotal: UInt64 = 0
     var networkDownPerSecond: UInt64 = 0
     var networkUpPerSecond: UInt64 = 0
-    var batteryLevel: Double? = nil
-    var isCharging = false
+    var battery: InternalBattery? = nil
     var thermalState: ProcessInfo.ThermalState = .nominal
     var uptime: TimeInterval = SystemMonitor.uptime()
     var sampledAt = Date()

@@ -75,7 +75,7 @@ enum SystemMonitor {
         let down = delta(current: counters.receivedBytes, previous: previous?.receivedBytes)
         let up = delta(current: counters.sentBytes, previous: previous?.sentBytes)
         let disk = diskUsage()
-        let battery = batteryStatus()
+        let battery = InternalBattery.read()
 
         let snapshot = MetricSnapshot(
             cpuUsage: min(1, max(0, cpuUsage)),
@@ -85,8 +85,7 @@ enum SystemMonitor {
             diskTotal: disk.total,
             networkDownPerSecond: UInt64(Double(down) / elapsed),
             networkUpPerSecond: UInt64(Double(up) / elapsed),
-            batteryLevel: battery.level,
-            isCharging: battery.charging,
+            battery: battery,
             thermalState: ProcessInfo.processInfo.thermalState,
             uptime: uptime(now: now),
             sampledAt: now
@@ -227,21 +226,4 @@ enum SystemMonitor {
         return (received, sent)
     }
 
-    private static func batteryStatus() -> (level: Double?, charging: Bool) {
-        guard let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(),
-              let sources = IOPSCopyPowerSourcesList(info)?.takeRetainedValue() as? [CFTypeRef]
-        else { return (nil, false) }
-
-        for source in sources {
-            guard let description = IOPSGetPowerSourceDescription(info, source)?.takeUnretainedValue() as? [String: Any],
-                  let current = description[kIOPSCurrentCapacityKey] as? Double,
-                  let maximum = description[kIOPSMaxCapacityKey] as? Double,
-                  maximum > 0
-            else { continue }
-            let state = description[kIOPSPowerSourceStateKey] as? String
-            let charging = (description[kIOPSIsChargingKey] as? Bool) == true || state == kIOPSACPowerValue
-            return (current / maximum, charging)
-        }
-        return (nil, false)
-    }
 }

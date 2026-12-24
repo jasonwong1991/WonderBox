@@ -28,9 +28,10 @@ let package = Package(
                 .linkedFramework("IOKit")
             ]
         ),
+        .target(name: "CNativeBattery", path: "Sources/CNativeBattery", linkerSettings: [.linkedFramework("Foundation")]),
         .executableTarget(
             name: "WonderBox",
-            dependencies: ["CSMC", "WonderSupport"],
+            dependencies: ["CSMC", "WonderSupport", "CNativeBattery"],
             path: "Sources/WonderBox",
             // String catalogs are compiled into the app bundle by scripts/package_app.sh;
             // `swift build` would only copy the raw .xcstrings, which Foundation cannot load.

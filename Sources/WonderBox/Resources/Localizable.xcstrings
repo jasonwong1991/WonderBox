@@ -729,6 +729,16 @@
         }
       }
     },
+    "Apply Charge Limit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用充电上限"
+          }
+        }
+      }
+    },
     "Apply Mode": {
       "localizations": {
         "zh-Hans": {
@@ -1027,6 +1037,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "电池"
+          }
+        }
+      }
+    },
+    "Battery Management": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电池管理"
+          }
+        }
+      }
+    },
+    "Battery status unavailable": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电池状态不可用"
           }
         }
       }
@@ -1704,6 +1734,26 @@
         }
       }
     },
+    "Could not confirm the new charge limit in macOS. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法确认 macOS 已采用新的充电上限，请刷新后重试。"
+          }
+        }
+      }
+    },
+    "Could not read the macOS charge limit. Try refreshing.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 macOS 充电上限，请尝试刷新。"
+          }
+        }
+      }
+    },
     "Could not send the memory-pressure notification to apps": {
       "localizations": {
         "zh-Hans": {
@@ -1730,6 +1780,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "跨平台数据 · 可能与命令行工具共用"
+          }
+        }
+      }
+    },
+    "Current macOS charge limit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前 macOS 充电上限"
           }
         }
       }
@@ -2456,6 +2516,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "完整扫描需要完全磁盘访问"
+          }
+        }
+      }
+    },
+    "Fully charged": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已充满"
           }
         }
       }
@@ -3467,12 +3537,32 @@
         }
       }
     },
+    "Native charge limit control is unavailable on this Mac or in this build.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac 或此版本不支持在应用内调整系统充电上限。"
+          }
+        }
+      }
+    },
     "Network": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "网络"
+          }
+        }
+      }
+    },
+    "New charge limit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新的充电上限"
           }
         }
       }
@@ -4016,6 +4106,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "权限与构建"
+          }
+        }
+      }
+    },
+    "Plugged in, not charging": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已接电，未充电"
           }
         }
       }
@@ -6436,6 +6536,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS 未能将部分项目移入废纸篓：%@"
+          }
+        }
+      }
+    },
+    "macOS manages charging. Choose 100% to remove the fixed limit. macOS may occasionally charge to 100% for calibration.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充电由 macOS 管理。选择 100% 可取消固定上限。macOS 有时会充至 100% 以校准电量。"
           }
         }
       }
